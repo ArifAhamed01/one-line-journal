@@ -24,7 +24,11 @@
     </header>
 
     <form id="entry-form" class="entry-form" autocomplete="off">
-      <label class="sr-only" for="entry">আজকের লাইন</label>
+      <div class="date-row">
+        <label for="entry-date">কোন দিনের লাইন?</label>
+        <input id="entry-date" name="entry-date" type="date">
+      </div>
+      <label class="sr-only" for="entry">লাইন</label>
       <input id="entry" name="entry" type="text" maxlength="160" placeholder="এক লাইনই যথেষ্ট">
       <div class="form-row">
         <button type="submit" id="save-button">আজকের লাইন সংরক্ষণ করুন</button>

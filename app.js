@@ -3,6 +3,7 @@ const STORAGE_KEY = "one-line-journal";
 const dateEl = document.getElementById("date");
 const form = document.getElementById("entry-form");
 const input = document.getElementById("entry");
+const dateInput = document.getElementById("entry-date");
 const saveButton = document.getElementById("save-button");
 const statusEl = document.getElementById("status");
 const entriesEl = document.getElementById("entries");
@@ -13,20 +14,32 @@ const undoButton = document.getElementById("undo-button");
 const UNDO_DELAY_MS = 10000;
 
 let entries = loadEntries();
+let selectedDate = todayKey();
 let pendingDelete = null;
 let lastDeleted = null;
 let undoTimer = null;
 
+function keyFromDate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
 function todayKey() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
+  return keyFromDate(new Date());
 }
 
 function dateFromKey(key) {
   const [year, month, day] = key.split("-").map(Number);
   return new Date(year, month - 1, day);
+}
+
+function clampDate(key) {
+  const today = todayKey();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return today;
+  const date = dateFromKey(key);
+  if (Number.isNaN(date.getTime()) || keyFromDate(date) !== key) return today;
+  return key > today ? today : key;
 }
 
 function loadEntries() {
@@ -194,18 +207,33 @@ function deleteEntry(key) {
 }
 
 function syncForm() {
-  const text = entries[todayKey()];
+  const today = todayKey();
+  dateInput.max = today;
+  if (dateInput.value !== selectedDate) dateInput.value = selectedDate;
+
+  const text = entries[selectedDate];
+  const isToday = selectedDate === today;
   if (text) {
     input.value = text;
-    saveButton.textContent = "আজকের লাইন হালনাগাদ করুন";
+    saveButton.textContent = isToday
+      ? "আজকের লাইন হালনাগাদ করুন"
+      : "লাইন হালনাগাদ করুন";
   } else {
     input.value = "";
-    saveButton.textContent = "আজকের লাইন সংরক্ষণ করুন";
+    saveButton.textContent = isToday
+      ? "আজকের লাইন সংরক্ষণ করুন"
+      : "লাইন সংরক্ষণ করুন";
   }
 }
 
 input.addEventListener("input", () => {
   statusEl.textContent = "";
+});
+
+dateInput.addEventListener("change", () => {
+  selectedDate = clampDate(dateInput.value);
+  statusEl.textContent = "";
+  syncForm();
 });
 
 undoButton.addEventListener("click", undoDelete);
@@ -221,11 +249,11 @@ form.addEventListener("submit", (event) => {
   }
 
   input.value = text;
-  entries[todayKey()] = text;
+  entries[selectedDate] = text;
   const saved = storeEntries();
 
   render();
-  saveButton.textContent = "আজকের লাইন হালনাগাদ করুন";
+  syncForm();
   statusEl.textContent = saved ? "সংরক্ষণ হয়েছে।" : "শুধু এই বারের জন্য সংরক্ষণ হয়েছে।";
 });
 
