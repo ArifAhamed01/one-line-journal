@@ -127,3 +127,11 @@ form.addEventListener("submit", (event) => {
 
 syncForm();
 render();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // The journal still works without offline loading.
+    });
+  });
+}

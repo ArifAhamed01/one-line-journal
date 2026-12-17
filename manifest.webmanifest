@@ -1,0 +1,32 @@
+{
+  "name": "দিনে এক লাইন",
+  "short_name": "এক লাইন",
+  "description": "প্রতিদিন এক লাইনে লিখে রাখুন কী ভালো হয়েছে। লেখা থাকে আপনার ব্রাউজারেই।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f3ec",
+  "theme_color": "#f1f3ec",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
