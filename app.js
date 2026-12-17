@@ -9,6 +9,7 @@ const entriesEl = document.getElementById("entries");
 const emptyEl = document.getElementById("empty");
 
 let entries = loadEntries();
+let pendingDelete = null;
 
 function todayKey() {
   const now = new Date();
@@ -66,11 +67,10 @@ function render() {
 
     const isToday = entryKey === key;
     const item = document.createElement("li");
+    item.dataset.key = entryKey;
     if (isToday) item.className = "is-today";
 
-    const dateLine = document.createElement("p");
-    dateLine.className = "entry-date";
-    dateLine.textContent = isToday
+    const dateLabel = isToday
       ? "আজ"
       : formatDate(dateFromKey(entryKey), {
           weekday: "long",
@@ -79,11 +79,61 @@ function render() {
           year: "numeric",
         });
 
+    const dateLine = document.createElement("p");
+    dateLine.className = "entry-date";
+    dateLine.textContent = dateLabel;
+
     const line = document.createElement("p");
     line.className = "entry-text";
     line.textContent = text;
 
-    item.append(dateLine, line);
+    const actions = document.createElement("div");
+    actions.className = "entry-actions";
+
+    if (pendingDelete === entryKey) {
+      const confirmText = document.createElement("span");
+      confirmText.className = "confirm-text";
+      confirmText.textContent = "এই লাইনটি মুছবেন?";
+
+      const confirmButton = document.createElement("button");
+      confirmButton.type = "button";
+      confirmButton.className = "delete-button confirm-delete";
+      confirmButton.textContent = "হ্যাঁ, মুছুন";
+      confirmButton.addEventListener("click", () => deleteEntry(entryKey));
+
+      const cancelButton = document.createElement("button");
+      cancelButton.type = "button";
+      cancelButton.className = "cancel-button";
+      cancelButton.textContent = "না";
+      cancelButton.addEventListener("click", () => {
+        pendingDelete = null;
+        render();
+        const button = entriesEl.querySelector(
+          `li[data-key="${entryKey}"] .delete-button`
+        );
+        if (button) button.focus();
+      });
+
+      actions.append(confirmText, confirmButton, cancelButton);
+    } else {
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "delete-button";
+      deleteButton.textContent = "মুছুন";
+      deleteButton.setAttribute(
+        "aria-label",
+        `${isToday ? "আজকের" : dateLabel} লাইন মুছুন`
+      );
+      deleteButton.addEventListener("click", () => {
+        pendingDelete = entryKey;
+        render();
+        const confirmButton = entriesEl.querySelector(".confirm-delete");
+        if (confirmButton) confirmButton.focus();
+      });
+      actions.append(deleteButton);
+    }
+
+    item.append(dateLine, line, actions);
     entriesEl.append(item);
   }
 
@@ -92,12 +142,24 @@ function render() {
   emptyEl.hidden = hasEntries;
 }
 
+function deleteEntry(key) {
+  delete entries[key];
+  pendingDelete = null;
+  const saved = storeEntries();
+  render();
+  syncForm();
+  statusEl.textContent = saved
+    ? "লাইনটি মুছে ফেলা হয়েছে।"
+    : "লাইনটি শুধু এই বারের জন্য মুছে ফেলা হয়েছে।";
+}
+
 function syncForm() {
   const text = entries[todayKey()];
   if (text) {
     input.value = text;
     saveButton.textContent = "আজকের লাইন হালনাগাদ করুন";
   } else {
+    input.value = "";
     saveButton.textContent = "আজকের লাইন সংরক্ষণ করুন";
   }
 }

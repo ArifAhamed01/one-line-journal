@@ -155,6 +155,49 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.delete-button,
+.cancel-button {
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.delete-button:hover,
+.cancel-button:hover {
+  background: transparent;
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+.confirm-delete {
+  border-color: #a33a2a;
+  background: #a33a2a;
+  color: #fbf3f1;
+}
+
+.confirm-delete:hover {
+  border-color: #8a2f22;
+  background: #8a2f22;
+  color: #fbf3f1;
+}
+
+.confirm-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
 .empty {
   margin: 0;
   padding-top: 18px;
