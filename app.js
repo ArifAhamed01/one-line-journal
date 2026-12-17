@@ -7,9 +7,15 @@ const saveButton = document.getElementById("save-button");
 const statusEl = document.getElementById("status");
 const entriesEl = document.getElementById("entries");
 const emptyEl = document.getElementById("empty");
+const undoBar = document.getElementById("undo-bar");
+const undoButton = document.getElementById("undo-button");
+
+const UNDO_DELAY_MS = 10000;
 
 let entries = loadEntries();
 let pendingDelete = null;
+let lastDeleted = null;
+let undoTimer = null;
 
 function todayKey() {
   const now = new Date();
@@ -142,15 +148,49 @@ function render() {
   emptyEl.hidden = hasEntries;
 }
 
-function deleteEntry(key) {
-  delete entries[key];
-  pendingDelete = null;
+function hideUndo() {
+  if (undoTimer) {
+    clearTimeout(undoTimer);
+    undoTimer = null;
+  }
+  lastDeleted = null;
+  undoBar.hidden = true;
+}
+
+function showUndo(key, text) {
+  if (undoTimer) clearTimeout(undoTimer);
+  lastDeleted = { key, text };
+  undoBar.hidden = false;
+  undoTimer = setTimeout(hideUndo, UNDO_DELAY_MS);
+}
+
+function undoDelete() {
+  if (!lastDeleted) return;
+  const { key, text } = lastDeleted;
+  hideUndo();
+  if (entries[key]) return;
+  entries[key] = text;
   const saved = storeEntries();
   render();
   syncForm();
   statusEl.textContent = saved
-    ? "লাইনটি মুছে ফেলা হয়েছে।"
-    : "লাইনটি শুধু এই বারের জন্য মুছে ফেলা হয়েছে।";
+    ? "লাইনটি ফিরিয়ে আনা হয়েছে।"
+    : "লাইনটি শুধু এই বারের জন্য ফিরিয়ে আনা হয়েছে।";
+}
+
+function deleteEntry(key) {
+  const text = entries[key];
+  delete entries[key];
+  pendingDelete = null;
+  storeEntries();
+  render();
+  syncForm();
+  statusEl.textContent = "";
+  if (text) {
+    showUndo(key, text);
+  } else {
+    hideUndo();
+  }
 }
 
 function syncForm() {
@@ -167,6 +207,8 @@ function syncForm() {
 input.addEventListener("input", () => {
   statusEl.textContent = "";
 });
+
+undoButton.addEventListener("click", undoDelete);
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();

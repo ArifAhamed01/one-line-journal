@@ -34,6 +34,10 @@
 
     <section class="past" aria-labelledby="past-heading">
       <h2 id="past-heading">আপনার লাইনগুলো</h2>
+      <div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
+        <span>লাইনটি মুছে ফেলা হয়েছে।</span>
+        <button type="button" id="undo-button" class="undo-button">ফিরিয়ে আনুন</button>
+      </div>
       <ol id="entries" class="entries"></ol>
       <p id="empty" class="empty">এখনো কোনো লেখা নেই। আপনার প্রথম লাইন এখানে দেখা যাবে।</p>
     </section>

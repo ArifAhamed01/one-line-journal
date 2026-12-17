@@ -198,6 +198,35 @@ button:focus-visible {
   color: var(--ink);
 }
 
+.undo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #e9eee2;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.undo-button {
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.undo-button:hover {
+  background: var(--accent);
+  color: #f7faf4;
+}
+
 .empty {
   margin: 0;
   padding-top: 18px;

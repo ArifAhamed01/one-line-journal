@@ -1,4 +1,4 @@
-const CACHE_NAME = "one-line-journal-v2";
+const CACHE_NAME = "one-line-journal-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
