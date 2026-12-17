@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>দিনে এক লাইন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="today">
+      <p class="date" id="date"></p>
+      <h1>আজ কী ভালো হয়েছে?</h1>
+    </header>
+
+    <form id="entry-form" class="entry-form" autocomplete="off">
+      <label class="sr-only" for="entry">আজকের লাইন</label>
+      <input id="entry" name="entry" type="text" maxlength="160" placeholder="এক লাইনই যথেষ্ট">
+      <div class="form-row">
+        <button type="submit" id="save-button">আজকের লাইন সংরক্ষণ করুন</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="past" aria-labelledby="past-heading">
+      <h2 id="past-heading">আপনার লাইনগুলো</h2>
+      <ol id="entries" class="entries"></ol>
+      <p id="empty" class="empty">এখনো কোনো লেখা নেই। আপনার প্রথম লাইন এখানে দেখা যাবে।</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
