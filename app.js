@@ -1,6 +1,7 @@
 const STORAGE_KEY = "one-line-journal";
 
 const dateEl = document.getElementById("date");
+const headingEl = document.getElementById("heading");
 const form = document.getElementById("entry-form");
 const input = document.getElementById("entry");
 const dateInput = document.getElementById("entry-date");
@@ -67,15 +68,23 @@ function formatDate(date, options) {
   return date.toLocaleDateString("bn-BD", options);
 }
 
-function render() {
-  const key = todayKey();
-
-  dateEl.textContent = formatDate(new Date(), {
+function updateHeading() {
+  const isToday = selectedDate === todayKey();
+  dateEl.textContent = formatDate(dateFromKey(selectedDate), {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
   });
+  headingEl.textContent = isToday
+    ? "আজ কী ভালো হয়েছে?"
+    : "সেই দিন কী ভালো হয়েছে?";
+}
+
+function render() {
+  const key = todayKey();
+
+  updateHeading();
 
   entriesEl.replaceChildren();
 
@@ -233,6 +242,7 @@ input.addEventListener("input", () => {
 dateInput.addEventListener("change", () => {
   selectedDate = clampDate(dateInput.value);
   statusEl.textContent = "";
+  updateHeading();
   syncForm();
 });
 
