@@ -6,6 +6,8 @@ const authBox = document.getElementById("auth");
 const signInBtn = document.getElementById("sign-in");
 const signOutBtn = document.getElementById("sign-out");
 const userEl = document.getElementById("user");
+const emailForm = document.getElementById("email-form");
+const signUpBtn = document.getElementById("sign-up");
 
 async function start() {
   if (!firebaseConfig.apiKey) return; // sync not configured
@@ -26,11 +28,22 @@ async function start() {
       console.warn(e);
     });
   signOutBtn.onclick = () => auth.signOut(a);
+  const emailAuth = (fn) => {
+    if (!emailForm.reportValidity()) return;
+    fn(a, emailForm.email.value.trim(), emailForm.password.value).catch((e) => {
+      userEl.textContent = e.code === "auth/email-already-in-use"
+        ? "এই ইমেইলে অ্যাকাউন্ট আছে, সাইন ইন করুন।"
+        : "ইমেইল বা পাসওয়ার্ড ঠিক নেই।";
+    });
+  };
+  emailForm.onsubmit = (e) => { e.preventDefault(); emailAuth(auth.signInWithEmailAndPassword); };
+  signUpBtn.onclick = () => emailAuth(auth.createUserWithEmailAndPassword);
 
   auth.onAuthStateChanged(a, async (user) => {
     if (unsub) { unsub(); unsub = null; }
     window.journal.onChange = null;
     signInBtn.hidden = !!user;
+    emailForm.hidden = !!user;
     signOutBtn.hidden = !user;
     userEl.textContent = user ? `☁︎ ${user.displayName || user.email} — সিঙ্ক চালু` : "";
     if (!user) return;
