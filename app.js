@@ -11,6 +11,7 @@ const entriesEl = document.getElementById("entries");
 const emptyEl = document.getElementById("empty");
 const undoBar = document.getElementById("undo-bar");
 const undoButton = document.getElementById("undo-button");
+const searchInput = document.getElementById("search");
 
 const UNDO_DELAY_MS = 10000;
 
@@ -58,6 +59,7 @@ function loadEntries() {
 function storeEntries() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    if (window.journal.onChange) window.journal.onChange(entries);
     return true;
   } catch (error) {
     return false;
@@ -88,7 +90,10 @@ function render() {
 
   entriesEl.replaceChildren();
 
-  const keys = Object.keys(entries).sort().reverse();
+  const query = searchInput.value.trim();
+  const keys = query
+    ? window.journalSearch(entries, query).map((r) => r.key)
+    : Object.keys(entries).sort().reverse();
   for (const entryKey of keys) {
     const text = entries[entryKey];
     if (!text) continue;
@@ -168,6 +173,9 @@ function render() {
   const hasEntries = entriesEl.children.length > 0;
   entriesEl.hidden = !hasEntries;
   emptyEl.hidden = hasEntries;
+  emptyEl.textContent = query
+    ? "এই বিষয়ে কোনো লাইন পাওয়া যায়নি।"
+    : "এখনো কোনো লেখা নেই। আপনার প্রথম লাইন এখানে দেখা যাবে।";
 }
 
 function hideUndo() {
@@ -247,6 +255,23 @@ dateInput.addEventListener("change", () => {
 });
 
 undoButton.addEventListener("click", undoDelete);
+searchInput.addEventListener("input", render);
+
+// Bridge for sync.js: read entries, replace them with synced ones, and get notified on local saves.
+window.journal = {
+  onChange: null,
+  get: () => entries,
+  set(next) {
+    entries = next && typeof next === "object" ? next : {};
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    } catch (error) {
+      // Keep the synced copy in memory only.
+    }
+    render();
+    if (document.activeElement !== input) syncForm(); // don't clobber a line being typed
+  },
+};
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
