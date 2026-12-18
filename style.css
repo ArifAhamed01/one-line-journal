@@ -459,3 +459,10 @@ button:active {
   .entries li, button { transition: none; }
   .entries li:hover { transform: none; }
 }
+
+.email-form { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.email-form input {
+  flex: 1 1 160px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8); color: var(--ink); font: 400 0.95rem/1.5 var(--sans);
+}
+.email-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }

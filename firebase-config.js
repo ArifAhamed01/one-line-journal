@@ -2,7 +2,7 @@
 // Leave apiKey empty to run without sign-in; the journal then stays on this device only.
 export const firebaseConfig = {
   apiKey: "",
-  authDomain: "",
-  projectId: "",
+  authDomain: "one-line-journal-51219.firebaseapp.com",
+  projectId: "one-line-journal-51219",
   appId: "",
 };

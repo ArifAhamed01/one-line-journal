@@ -8,8 +8,8 @@ Lines stay in your browser. Optionally, sign in with Google to sync them across 
 
 ## Turn on Google sign-in and sync (one-time setup)
 
-1. Create a project at https://console.firebase.google.com and add a **Web app**.
-2. **Authentication → Sign-in method:** enable **Google**. Under **Settings → Authorized domains**, add `arifahamed01.github.io`.
+1. In the Firebase project `one-line-journal-51219`, add a **Web app**.
+2. **Authentication → Sign-in method:** enable **Email/Password** and **Google**. Under **Settings → Authorized domains**, add `arifahamed01.github.io`.
 3. **Firestore Database:** create it, then paste `firestore.rules` into the **Rules** tab and publish.
 4. Copy the web app config into `firebase-config.js` and push.
 
