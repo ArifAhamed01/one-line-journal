@@ -12,6 +12,8 @@ const emptyEl = document.getElementById("empty");
 const undoBar = document.getElementById("undo-bar");
 const undoButton = document.getElementById("undo-button");
 const searchInput = document.getElementById("search");
+const aiButton = document.getElementById("ai-search");
+const searchNote = document.getElementById("search-note");
 
 const UNDO_DELAY_MS = 10000;
 
@@ -20,6 +22,7 @@ let selectedDate = todayKey();
 let pendingDelete = null;
 let lastDeleted = null;
 let undoTimer = null;
+let aiResult = null; // { query, keys } from the last AI search
 
 function keyFromDate(date) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -92,7 +95,9 @@ function render() {
 
   const query = searchInput.value.trim();
   const keys = query
-    ? window.journalSearch(entries, query).map((r) => r.key)
+    ? aiResult && aiResult.query === query
+      ? aiResult.keys
+      : window.journalSearch(entries, query).map((r) => r.key)
     : Object.keys(entries).sort().reverse();
   for (const entryKey of keys) {
     const text = entries[entryKey];
@@ -255,7 +260,30 @@ dateInput.addEventListener("change", () => {
 });
 
 undoButton.addEventListener("click", undoDelete);
-searchInput.addEventListener("input", render);
+searchInput.addEventListener("input", () => {
+  searchNote.textContent = "";
+  render();
+});
+
+aiButton.addEventListener("click", async () => {
+  const query = searchInput.value.trim();
+  if (!query) {
+    searchNote.textContent = "আগে কী খুঁজবেন লিখুন।";
+    searchInput.focus();
+    return;
+  }
+  aiButton.disabled = true;
+  searchNote.textContent = "AI খুঁজছে…";
+  try {
+    aiResult = { query, keys: await window.journal.aiSearch(query) };
+    searchNote.textContent = `AI ${aiResult.keys.length.toLocaleString("bn-BD")}টি লাইন পেয়েছে।`;
+  } catch (error) {
+    console.warn(error);
+    searchNote.textContent = "AI এখন খুঁজতে পারছে না। সাধারণ খোঁজের ফল দেখানো হচ্ছে।";
+  }
+  aiButton.disabled = false;
+  render();
+});
 
 // Bridge for sync.js: read entries, replace them with synced ones, and get notified on local saves.
 window.journal = {
