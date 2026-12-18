@@ -1,6 +1,6 @@
 # দিনে এক লাইন
 
-A small Bangla daily journal. It asks one question each day: "আজ কী ভালো হয়েছে?" You write one line. The app keeps each line by date and shows your lines, newest first. To write a line for an earlier day, pick that date above the text box. To remove a line, tap "মুছুন" and confirm. After a delete, tap "ফিরিয়ে আনুন" within 10 seconds to bring the line back.
+A small Bangla daily journal. It asks one question each day: "আজ কী হয়েছে?" You write one line. The app keeps each line by date and shows your lines, newest first. To write a line for an earlier day, pick that date above the text box. To remove a line, tap "মুছুন" and confirm. After a delete, tap "ফিরিয়ে আনুন" within 10 seconds to bring the line back.
 
 Lines stay in your browser. Optionally, sign in with Google to sync them across devices.
 

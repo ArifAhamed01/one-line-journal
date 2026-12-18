@@ -82,8 +82,8 @@ function updateHeading() {
     year: "numeric",
   });
   headingEl.textContent = isToday
-    ? "আজ কী ভালো হয়েছে?"
-    : "সেই দিন কী ভালো হয়েছে?";
+    ? "আজ কী হয়েছে?"
+    : "সেই দিন কী হয়েছে?";
 }
 
 function render() {
