@@ -1,0 +1,53 @@
+// Google sign-in + cross-device sync via Firebase. Loaded lazily so the app works offline without it.
+import { firebaseConfig } from "./firebase-config.js";
+
+const V = "10.12.2";
+const authBox = document.getElementById("auth");
+const signInBtn = document.getElementById("sign-in");
+const signOutBtn = document.getElementById("sign-out");
+const userEl = document.getElementById("user");
+
+async function start() {
+  if (!firebaseConfig.apiKey) return; // sync not configured
+  const [{ initializeApp }, auth, fs] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`),
+  ]);
+  const app = initializeApp(firebaseConfig);
+  const a = auth.getAuth(app);
+  const db = fs.initializeFirestore(app, { localCache: fs.persistentLocalCache() });
+  let unsub = null;
+
+  authBox.hidden = false;
+  signInBtn.onclick = () =>
+    auth.signInWithPopup(a, new auth.GoogleAuthProvider()).catch((e) => {
+      userEl.textContent = "সাইন ইন হয়নি। আবার চেষ্টা করুন।";
+      console.warn(e);
+    });
+  signOutBtn.onclick = () => auth.signOut(a);
+
+  auth.onAuthStateChanged(a, async (user) => {
+    if (unsub) { unsub(); unsub = null; }
+    window.journal.onChange = null;
+    signInBtn.hidden = !!user;
+    signOutBtn.hidden = !user;
+    userEl.textContent = user ? `☁︎ ${user.displayName || user.email} — সিঙ্ক চালু` : "";
+    if (!user) return;
+
+    const ref = fs.doc(db, "journals", user.uid);
+    // First login on a device: union of cloud and local lines (local wins on the same date).
+    // shortcut: no per-line timestamps, so a line deleted elsewhere while this device was offline can come back.
+    const snap = await fs.getDoc(ref);
+    const merged = { ...(snap.data()?.entries || {}), ...window.journal.get() };
+    window.journal.set(merged);
+    await fs.setDoc(ref, { entries: merged });
+
+    window.journal.onChange = (entries) => fs.setDoc(ref, { entries }).catch(console.warn);
+    unsub = fs.onSnapshot(ref, (s) => {
+      if (!s.metadata.hasPendingWrites && s.exists()) window.journal.set(s.data().entries || {});
+    });
+  });
+}
+
+start().catch((e) => console.warn("sync unavailable", e));
