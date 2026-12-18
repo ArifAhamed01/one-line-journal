@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>দিনে এক লাইন</title>
-  <meta name="theme-color" content="#f1f3ec">
+  <meta name="theme-color" content="#0b1512">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="এক লাইন">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -58,7 +58,11 @@
     <section class="past" aria-labelledby="past-heading">
       <h2 id="past-heading">আপনার লাইনগুলো</h2>
       <label class="sr-only" for="search">বিষয় বা ঘটনা দিয়ে খুঁজুন</label>
-      <input id="search" class="search" type="search" placeholder="🔍 বিষয় বা ঘটনা লিখে খুঁজুন — যেমন: বৃষ্টি, পরীক্ষা">
+      <div class="search-row">
+        <input id="search" class="search" type="search" placeholder="বিষয় বা ঘটনা লিখে খুঁজুন — যেমন: বৃষ্টি, পরীক্ষা">
+        <button type="button" id="ai-search" class="ai-button" hidden>✦ AI দিয়ে খুঁজুন</button>
+      </div>
+      <p id="search-note" class="search-note" role="status" aria-live="polite"></p>
       <div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
         <span>লাইনটি মুছে ফেলা হয়েছে।</span>
         <button type="button" id="undo-button" class="undo-button">ফিরিয়ে আনুন</button>
