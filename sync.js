@@ -49,12 +49,15 @@ async function start() {
     if (!user) return;
 
     const ref = fs.doc(db, "journals", user.uid);
-    // First login on a device: union of cloud and local lines (local wins on the same date).
-    // shortcut: no per-line timestamps, so a line deleted elsewhere while this device was offline can come back.
+    // Runs on every page load: union of cloud and local lines, cloud wins on the same date because
+    // local storage may be stale (edits made while signed in already reach the cloud via Firestore's offline queue).
+    // shortcut: no per-line timestamps, so a line deleted elsewhere while this device was offline can come back,
+    // and a line edited while signed out loses to the cloud copy of that date.
     const snap = await fs.getDoc(ref);
-    const merged = { ...(snap.data()?.entries || {}), ...window.journal.get() };
+    const cloud = snap.data()?.entries || {};
+    const merged = { ...window.journal.get(), ...cloud };
     window.journal.set(merged);
-    await fs.setDoc(ref, { entries: merged });
+    if (Object.keys(merged).length !== Object.keys(cloud).length) await fs.setDoc(ref, { entries: merged });
 
     window.journal.onChange = (entries) => fs.setDoc(ref, { entries }).catch(console.warn);
     unsub = fs.onSnapshot(ref, (s) => {
