@@ -1,9 +1,10 @@
-const CACHE_NAME = "one-line-journal-v10";
+const CACHE_NAME = "one-line-journal-v11";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
+  "./ribbon.js",
   "./search.js",
   "./sync.js",
   "./firebase-config.js",

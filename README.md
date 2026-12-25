@@ -44,6 +44,7 @@ After the first visit, the app loads offline. Offline, the page uses the phone's
 - `index.html`: the page
 - `style.css`: styles
 - `app.js`: saves lines in browser storage
+- `ribbon.js`: the moving ribbon at the top
 - `search.js`: topic/event search engine
 - `sync.js`, `firebase-config.js`, `firestore.rules`: Google sign-in and sync
 - `manifest.webmanifest`: app name and icons for the home screen
