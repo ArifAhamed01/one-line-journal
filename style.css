@@ -8,7 +8,8 @@
   --accent: #0b57ff;
   --accent-deep: #0043d6;
   --danger: #d70015;
-  --sans: "Hind Siliguri", "Kohinoor Bangla", "Bangla Sangam MN", system-ui, -apple-system, sans-serif;
+  --brush: "Galada", "Atma", "Kohinoor Bangla", "Bangla Sangam MN", cursive;
+  --hand: "Atma", "Kohinoor Bangla", "Bangla Sangam MN", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 
@@ -19,7 +20,8 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--hand);
+  font-size: 1.0625rem;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -55,7 +57,7 @@ body {
 
 /* ---------- heading ---------- */
 .date {
-  margin: 0 0 4px;
+  margin: 0 0 16px;
   font-weight: 600;
   font-size: 1.1rem;
   line-height: 1.5;
@@ -64,10 +66,10 @@ body {
 
 .today h1 {
   margin: 0;
-  font-weight: 700;
-  font-size: clamp(2.75rem, 11vw, 5rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-family: var(--brush);
+  font-weight: 400;
+  font-size: clamp(3rem, 13vw, 5.5rem);
+  line-height: 1.3;
   text-wrap: balance;
 }
 
@@ -86,7 +88,7 @@ label { font-size: 1rem; line-height: 1.5; color: var(--muted); }
 
 input {
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--hand);
 }
 
 #entry-date,
@@ -145,7 +147,7 @@ button {
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
-  font: 600 1rem/1.45 var(--sans);
+  font: 600 1rem/1.45 var(--hand);
   cursor: pointer;
   transition: background-color 150ms ease;
 }
@@ -189,8 +191,9 @@ button:disabled { opacity: 0.6; cursor: progress; }
 
 .past h2 {
   margin: 0 0 16px;
-  font-weight: 700;
-  font-size: 1.75rem;
+  font-family: var(--brush);
+  font-weight: 400;
+  font-size: 2.1rem;
   line-height: 1.4;
 }
 
